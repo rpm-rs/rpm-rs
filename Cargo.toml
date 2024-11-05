@@ -52,11 +52,11 @@ num-derive = "0.5.1"
 num = "0.4"
 enum-primitive-derive = "0.3"
 enum-display-derive = "0.1"
-digest = "0.10"
-sha3 = "0.10"
-sha2 = "0.10"
-sha1 = "0.10"
-pgp = { version = "0.20.0", features = ["draft-pqc"], optional = true }
+digest = "0.11"
+sha3 = "0.11"
+sha2 = "0.11"
+sha1 = "0.11"
+pgp = { version = "0.21.1", features = ["pqc"], optional = true }
 # Cargo resolves all optional dependencies for one lockfile even when features
 # are mutually exclusive. Sequoia 2.4's stable KEM API therefore cannot coexist
 # in this manifest with rPGP's draft-PQC pre-release KEM API.
@@ -77,11 +77,13 @@ rpm-version = { version = "0.5" }
 env_logger = "0.11"
 serial_test = "3.2"
 pretty_assertions = "1.4"
-rsa = "0.9"
+rsa = "0.10"
 gethostname = "1.0"
 tempfile = "3.21.0"
 clap = { version = "4.6.0", features = ["derive"] }
-pgp = "0.20.0"
+pgp = "0.21.1"
+rand = "0.10"
+const-hex = "1"
 
 [features]
 default = [
@@ -141,3 +143,6 @@ required-features = ["signature-pgp"]
 
 [[example]]
 name = "diff-rpms"
+
+[patch.crates-io]
+pgp = { git = "https://github.com/baloo/rpgp.git", branch = "baloo/rustcrypto-new-releases" }
