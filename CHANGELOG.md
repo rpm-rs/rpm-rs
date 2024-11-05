@@ -10,6 +10,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ### Breaking Changes
 
 - `FileEntry::size()` now returns `u64` instead of `usize`.
+- Bump MSRV to 1.89
 
 ### Fixed
 
@@ -18,6 +19,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Reject paths that escape the destination through traversal or symbolic links when building or extracting RPM contents.
 - Reject oversized headers and entries that reference data outside their header store.
 - Reject RPM symlinks with empty targets.
+
+### Changed
+
+- Bump `pgp` to `0.19.0`
 
 ## 0.30.2
 
