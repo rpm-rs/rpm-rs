@@ -10,6 +10,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ### Breaking Changes
 
 - `FileEntry::size()` now returns `u64` instead of `usize`.
+- Bump MSRV to 1.89
 
 ### Fixed
 
