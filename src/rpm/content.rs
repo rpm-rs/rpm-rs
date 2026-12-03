@@ -1194,7 +1194,7 @@ mod test_payload_integration {
     fn calculate_sha256(content: &[u8]) -> String {
         let mut hasher = Sha256::new();
         hasher.update(content);
-        format!("{:x}", hasher.finalize())
+        const_hex::encode(hasher.finalize())
     }
 
     /// Test that Package::files() correctly extracts file contents from an
