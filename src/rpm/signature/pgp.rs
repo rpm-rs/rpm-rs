@@ -709,12 +709,12 @@ pub(crate) mod test {
         use super::*;
         use pgp::adapter::RsaSigner;
         use pgp::types::KeyVersion;
-        use rsa::{RsaPrivateKey, pkcs1v15};
+        use rsa::pkcs1v15;
 
         fn prep_rsa() -> BasicKeySigner<RsaSigner<pkcs1v15::SigningKey<sha2::Sha256>, sha2::Sha256>>
         {
-            let rsa_key = RsaPrivateKey::new(&mut rsa::rand_core::OsRng, 2048)
-                .expect("failed to generate RSA key");
+            let mut rng = rand::rng();
+            let rsa_key = rsa::PrivateKey::new(&mut rng, 2048).expect("failed to generate RSA key");
             let rsa_key = pkcs1v15::SigningKey::<sha2::Sha256>::new(rsa_key);
 
             let rsa_signer = RsaSigner::new(
