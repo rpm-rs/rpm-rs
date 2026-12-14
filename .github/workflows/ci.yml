@@ -44,7 +44,7 @@ jobs:
       matrix:
         rust:
           - stable
-          - 1.88.0
+          - 1.89.0
     steps:
       - uses: actions/checkout@v6
       - uses: dtolnay/rust-toolchain@master
@@ -58,7 +58,7 @@ jobs:
       matrix:
         rust:
           - stable
-          - 1.88.0
+          - 1.89.0
         flags:
           - "--no-default-features --features signature-pgp,payload,gzip-compression,zstd-compression,xz-compression,bzip2-compression,zstdmt"
           - "--no-default-features --features signature-sequoia,payload,gzip-compression,zstd-compression,xz-compression,bzip2-compression,zstdmt"
