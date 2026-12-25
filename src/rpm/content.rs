@@ -172,7 +172,7 @@ fn symlink(original: impl AsRef<Path>, link: impl AsRef<Path>) -> Result<(), Err
 }
 
 #[cfg(not(any(unix, windows)))]
-fn symlink(_original: &Path, _link: &Path) -> Result<(), Error> {
+fn symlink(_original: impl AsRef<Path>, _link: impl AsRef<Path>) -> Result<(), Error> {
     Err(Error::UnsupportedSymlink)
 }
 
